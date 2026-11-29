@@ -27,7 +27,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.entity.player.Inventory;
 
-import com.sguserver.remotebotfetch.client.ClientMod;
 import com.sguserver.remotebotfetch.client.config.Configs;
 import com.sguserver.remotebotfetch.client.feature.stash.StashMarker;
 import com.sguserver.remotebotfetch.client.mixin.rbf.ContainerScreenAccessor;
@@ -79,8 +78,6 @@ public final class RbfBotInventoryScreen extends InventoryScreen {
         }
         this.botNames = List.copyOf(names);
         this.page = Math.max(0, names.indexOf(this.botName)) / BUTTONS_PER_PAGE;
-        ClientMod.LOGGER.info("[RBF] bot inventory screen created for {} ({} choices)", this.botName,
-            this.botNames.size());
     }
 
     private static String text(Object value) {
@@ -332,7 +329,6 @@ public final class RbfBotInventoryScreen extends InventoryScreen {
             return;
         }
         this.filteredHintShown = true;
-        ClientMod.LOGGER.info("[RBF] every fake player is hidden by the bot inventory lists: {}", this.botNames);
         ChatHelper.actionBar(Component.translatable("remote-bot-fetch.gui.botInventoryFiltered"));
     }
 

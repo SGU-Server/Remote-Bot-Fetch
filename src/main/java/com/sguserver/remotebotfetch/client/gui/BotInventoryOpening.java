@@ -22,7 +22,6 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 
-import com.sguserver.remotebotfetch.client.ClientMod;
 import com.sguserver.remotebotfetch.client.config.Configs;
 import com.sguserver.remotebotfetch.client.feature.stash.StashMarker;
 import com.sguserver.remotebotfetch.client.utils.ChatHelper;
@@ -34,7 +33,6 @@ public final class BotInventoryOpening {
     private static final int MAX_ATTEMPTS = 3;
 
     private static Screen requested;
-    private static Screen skipLogged;
     private static int attempts;
     private static int waitingTicks;
     private static Object timeoutHintConnection;
@@ -66,10 +64,8 @@ public final class BotInventoryOpening {
             return;
         }
         if (!canRequest(mc)) {
-            logCannotRequest(mc, screen);
             return;
         }
-        skipLogged = null;
         if (requested != screen) {
             requested = screen;
             attempts = 0;
@@ -92,15 +88,12 @@ public final class BotInventoryOpening {
         }
         if (timeoutHintConnection != MCUtils.getConnection()) {
             timeoutHintConnection = MCUtils.getConnection();
-            ClientMod.LOGGER.warn("[RBF] no answer after {} bot inventory requests, giving up", attempts);
             ChatHelper.clientChat(Component.translatable("remote-bot-fetch.gui.botInventoryNoResponse"));
         }
     }
 
     private static void sendRequest(Minecraft mc, Screen screen) {
         attempts++;
-        ClientMod.LOGGER.info("[RBF] bot inventory request #{} (screen={}, containerId={})", attempts,
-            screen.getClass().getSimpleName(), mc.player.containerMenu.containerId);
         mc.gameMode.handleInventoryButtonClick(mc.player.containerMenu.containerId, RbfBotInventoryMenu.OPEN_BUTTON);
     }
 
@@ -113,21 +106,8 @@ public final class BotInventoryOpening {
             return false;
         }
         spawnConnection = MCUtils.getConnection();
-        ClientMod.LOGGER.info("[RBF] no answer yet, spawning fake player {} before the last attempt", name);
         MCUtils.executeCommand("player " + name + " spawn");
         return true;
-    }
-
-    private static void logCannotRequest(Minecraft mc, Screen screen) {
-        if (skipLogged == screen) {
-            return;
-        }
-        skipLogged = screen;
-        ClientMod.LOGGER.info(
-            "[RBF] cannot open bot inventory: config={} stashEmpty={} spectator={} cursorEmpty={} menu={} isInventoryMenu={}",
-            Configs.LMS.BOT_INVENTORY_PANEL.getBooleanValue(), StashMarker.isEmpty(), mc.player.isSpectator(),
-            mc.player.inventoryMenu.getCarried().isEmpty(), mc.player.containerMenu.getClass().getSimpleName(),
-            mc.player.containerMenu == mc.player.inventoryMenu);
     }
 
     private static boolean canRequest(Minecraft mc) {
@@ -167,8 +147,6 @@ public final class BotInventoryOpening {
                 acceptedPanel.openPanel();
             }
         }
-        ClientMod.LOGGER.info("[RBF] bot menu offered: screen={} opening={} switching={} accept={}",
-            screen == null ? "null" : screen.getClass().getSimpleName(), opening, switching, accept);
         requested = null;
         cancelSwitch();
         return accept;

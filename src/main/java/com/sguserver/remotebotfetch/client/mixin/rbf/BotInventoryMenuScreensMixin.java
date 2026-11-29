@@ -28,7 +28,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.sguserver.remotebotfetch.client.ClientMod;
 import com.sguserver.remotebotfetch.client.gui.BotInventoryOpening;
 import com.sguserver.remotebotfetch.client.gui.RbfBotInventoryScreen;
 import com.sguserver.remotebotfetch.client.utils.MCUtils;
@@ -44,13 +43,10 @@ public abstract class BotInventoryMenuScreensMixin {
         }
 
         if (!BotInventoryOpening.acceptsScreen()) {
-            ClientMod.LOGGER.info("[RBF] rejected bot inventory screen {} (container {})", title.getString(), id);
             mc.player.connection.send(new ServerboundContainerClosePacket(id));
             ci.cancel();
             return;
         }
-
-        ClientMod.LOGGER.info("[RBF] creating bot inventory screen {} (container {})", title.getString(), id);
         RbfBotInventoryMenu menu = new RbfBotInventoryMenu(id, mc.player.getInventory());
         RbfBotInventoryScreen screen = new RbfBotInventoryScreen(menu, mc.player.getInventory(), title);
         mc.player.containerMenu = menu;

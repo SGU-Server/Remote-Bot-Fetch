@@ -374,9 +374,9 @@ public abstract class AbstractRecipeBookScreenMixin implements RbfPanelHost {
     }
 
     /**
-     * The vanilla book button recalculates {@code leftPos} on every toggle, which drops the fetch panel offset and the
-     * fake player panel reservation. Reapply the layout that belongs to the current book state before drawing, so the
-     * screen snaps back after the book opens or closes.
+     * The vanilla book button recalculates {@code leftPos} on every toggle, which drops the fetch panel offset. Reapply
+     * the layout that belongs to the current book state before drawing, so the screen snaps back after the book opens
+     * or closes.
      */
     @org.spongepowered.asm.mixin.Unique
     private void rbf$reconcilePanelLayout() {
@@ -398,7 +398,8 @@ public abstract class AbstractRecipeBookScreenMixin implements RbfPanelHost {
         }
 
         RbfFetchPanel panel = this.rbf$getPanel();
-        if (!panel.isOpen() && !Configs.LMS.BOT_INVENTORY_PANEL.getBooleanValue()) {
+        if (!panel.isOpen()) {
+            // The panel reserves no space while closed, so the vanilla position is already correct.
             return;
         }
 
@@ -410,14 +411,17 @@ public abstract class AbstractRecipeBookScreenMixin implements RbfPanelHost {
     }
 
     /**
-     * Reserves the fetch panel and the fake player panel up front, so the inventory does not jump sideways when the bot
-     * menu replaces this screen.
+     * Reserves the fetch panel, and the fake player panel only on the screen that actually draws it. A plain inventory
+     * keeps the vanilla position even when the bot panel is enabled, because the server may refuse to open the bot menu
+     * and the reserved space would otherwise stay empty.
      */
     @org.spongepowered.asm.mixin.Unique
     private int rbf$inventoryLeftPos(boolean panelOpen) {
         int screenWidth = this.rbf$screenWidth();
         int leftPanel = panelOpen ? RbfFetchPanel.IMAGE_WIDTH + 6 : 0;
-        int botArea = Configs.LMS.BOT_INVENTORY_PANEL.getBooleanValue() ? RbfBotInventoryScreen.BOT_AREA_WIDTH : 0;
+        boolean botPanel =
+            (Object)this instanceof RbfBotInventoryScreen && Configs.LMS.BOT_INVENTORY_PANEL.getBooleanValue();
+        int botArea = botPanel ? RbfBotInventoryScreen.BOT_AREA_WIDTH : 0;
         int combined = this.rbf$imageWidth() + leftPanel + botArea;
         if (screenWidth < combined) {
             return (screenWidth - this.rbf$imageWidth()) / 2;

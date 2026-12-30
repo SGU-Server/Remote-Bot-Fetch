@@ -96,8 +96,7 @@ public final class SelectorServer implements ModInitializer {
                 error(player, "saveFailed");
                 return;
             }
-            Mod.LOGGER.info("Player {} registered {} new storage containers in {}", player.getUUID(), added,
-                dimension);
+            Mod.LOGGER.info("Player {} registered {} new storage containers in {}", player.getUUID(), added, dimension);
             if (ServerPlayNetworking.canSend(player, SelectorProtocol.Saved.TYPE)) {
                 ServerPlayNetworking.send(player, new SelectorProtocol.Saved(added));
             }

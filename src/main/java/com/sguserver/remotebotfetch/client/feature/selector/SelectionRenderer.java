@@ -44,28 +44,28 @@ final class SelectionRenderer {
         //$$     }
         //$$     var client = net.minecraft.client.Minecraft.getInstance();
         //$$     var buffers = client.renderBuffers().bufferSource();
-            //#if MC>=12111
+        //#if MC>=12111
         //$$     var lines = net.minecraft.client.renderer.rendertype.RenderTypes.lines();
         //$$     var camera = client.gameRenderer.getMainCamera().position();
         //$$     net.minecraft.client.renderer.ShapeRenderer.renderShape(matrices, buffers.getBuffer(lines),
         //$$         net.minecraft.world.phys.shapes.Shapes.create(box), -camera.x, -camera.y, -camera.z, 0xFFFFC833, 2.0F);
-            //#else
+        //#else
         //$$     var lines = net.minecraft.client.renderer.RenderType.lines();
         //$$     var camera = client.gameRenderer.getMainCamera().getPosition();
         //$$     box = box.move(-camera.x, -camera.y, -camera.z);
-            //#if MC>=12110
+        //#if MC>=12110
         //$$     net.minecraft.client.renderer.ShapeRenderer.renderLineBox(matrices.last(), buffers.getBuffer(lines),
         //$$         box, 1.0F, 0.78F, 0.2F, 1.0F);
-            //#else
-            //#if MC>=12103
+        //#else
+        //#if MC>=12103
         //$$     net.minecraft.client.renderer.ShapeRenderer.renderLineBox(matrices, buffers.getBuffer(lines),
         //$$         box, 1.0F, 0.78F, 0.2F, 1.0F);
-            //#else
+        //#else
         //$$     net.minecraft.client.renderer.LevelRenderer.renderLineBox(matrices, buffers.getBuffer(lines),
         //$$         box, 1.0F, 0.78F, 0.2F, 1.0F);
-            //#endif
-            //#endif
-            //#endif
+        //#endif
+        //#endif
+        //#endif
         //$$     buffers.endBatch(lines);
         //$$ });
         //#endif

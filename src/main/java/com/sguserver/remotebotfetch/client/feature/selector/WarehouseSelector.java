@@ -25,8 +25,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
@@ -38,12 +40,6 @@ import com.sguserver.remotebotfetch.client.utils.CommandUtils;
 import com.sguserver.remotebotfetch.selector.SelectorProtocol;
 import com.sguserver.remotebotfetch.selector.StorageSelection;
 
-//#if MC>=260100
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
-//#else
-//$$ import static net.fabricmc.fabric.api.client.command.v2.ClientCommandManager.literal;
-//#endif
-
 public final class WarehouseSelector {
     private static final long MAX_VOLUME = 1048576;
     private static ClientLevel activeLevel;
@@ -53,10 +49,12 @@ public final class WarehouseSelector {
     private WarehouseSelector() {}
 
     public static void init() {
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
-            literal("rbf").then(literal("selector").executes(context -> toggle())
-                .then(literal("upload").executes(context -> upload()))
-                .then(literal("help").executes(context -> message("help"))))));
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+            var selector = literal("selector").executes(context -> toggle());
+            selector.then(literal("upload").executes(context -> upload()));
+            selector.then(literal("help").executes(context -> message("help")));
+            dispatcher.register(literal("rbf").then(selector));
+        });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (activeLevel != null && client.level != activeLevel) {
                 reset();
@@ -70,6 +68,10 @@ public final class WarehouseSelector {
             }
         });
         SelectionRenderer.init();
+    }
+
+    private static LiteralArgumentBuilder<FabricClientCommandSource> literal(String name) {
+        return LiteralArgumentBuilder.literal(name);
     }
 
     private static void reset() {
@@ -105,8 +107,8 @@ public final class WarehouseSelector {
             } else {
                 second = pos;
             }
-            ChatHelper.actionBar(Component.translatable("remote-bot-fetch.selector.point", left ? 1 : 2,
-                pos.toShortString()));
+            ChatHelper.actionBar(
+                Component.translatable("remote-bot-fetch.selector.point", left ? 1 : 2, pos.toShortString()));
         }
         return true;
     }

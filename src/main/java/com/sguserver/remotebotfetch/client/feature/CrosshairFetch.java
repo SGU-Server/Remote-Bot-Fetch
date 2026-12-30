@@ -36,8 +36,7 @@ public final class CrosshairFetch {
     private CrosshairFetch() {}
 
     public static boolean tryFetch(Minecraft mc) {
-        if (!Configs.LMS.CROSSHAIR_FETCH_MODIFIER.getKeybind().isKeybindHeld()
-            || !PlayerUtils.isSurvivalMode(mc.player)
+        if (!Configs.LMS.CROSSHAIR_FETCH_MODIFIER.getKeybind().isKeybindHeld() || !PlayerUtils.isSurvivalMode(mc.player)
             || (FabricLoader.getInstance().isModLoaded("litematica") && Litematica.hasPlacement())) {
             return false;
         }

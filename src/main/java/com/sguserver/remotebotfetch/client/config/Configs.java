@@ -51,8 +51,6 @@ public class Configs implements IConfigHandler {
 
     public static class LMS {
         @Config(tab = Tab.ALL)
-        public static final ConfigHotkey LMS_TAKE_ITEM = new ConfigHotkey("openFakeFetchGui", "", "").apply(ALL);
-        @Config(tab = Tab.ALL)
         public static final ConfigBoolean INVENTORY_FETCH_MENU =
             new ConfigBoolean("inventoryFetchMenu", true, "").apply(ALL);
         @Config(tab = Tab.ALL)
@@ -105,7 +103,6 @@ public class Configs implements IConfigHandler {
             new ConfigStringList("fakeInvCache-Whitelist", ImmutableList.of(), "").apply(ALL);
     }
 
-    public static boolean lockCreativeScreen = false;
     private static final String FILE_PATH = "./config/" + ClientMod.MOD_ID + ".json";
     private static final String LEGACY_FILE_PATH = "./config/asa.json";
     private static final String LEGACY_MOD_ID = "asa";

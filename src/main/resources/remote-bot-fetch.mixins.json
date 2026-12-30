@@ -12,7 +12,6 @@
   },
   "client": [
     "feature.lms.AbstractContainerScreen_Mixin",
-    "feature.lms.CreativeModeInventoryScreen_Mixin",
     "feature.lms.MaterialListEntry_Mixin",
     "feature.lms.WorldUtils_Mixin",
     "feature.stash.ContainerScreenStashMixin",

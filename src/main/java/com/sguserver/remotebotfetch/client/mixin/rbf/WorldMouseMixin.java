@@ -27,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.sguserver.remotebotfetch.client.feature.CrosshairFetch;
+import com.sguserver.remotebotfetch.client.feature.selector.WarehouseSelector;
 import com.sguserver.remotebotfetch.client.utils.MCUtils;
 
 @Mixin(value = MouseHandler.class, priority = 1100)
@@ -45,7 +46,8 @@ public abstract class WorldMouseMixin {
             || !mc.mouseHandler.isMouseGrabbed() || !mc.isWindowActive()) {
             return;
         }
-        if (button == InputConstants.MOUSE_BUTTON_MIDDLE && CrosshairFetch.tryFetch(mc)) {
+        if (WarehouseSelector.click(mc, button)
+            || (button == InputConstants.MOUSE_BUTTON_MIDDLE && CrosshairFetch.tryFetch(mc))) {
             ci.cancel();
         }
     }

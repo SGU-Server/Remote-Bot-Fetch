@@ -1,4 +1,21 @@
 "remote-bot-fetch":
+  "selector":
+    "help": "/rbf selector 切换选区模式。左键和右键各选一个角，黄色框内含两个角的方块。输入 /rbf selector upload 将容器加入仓库（需要 2 级权限）。再次切换可退出并清空选区。"
+    "on": "已开启仓储选区。左键选第一点，右键选第二点，输入 /rbf selector upload 上传。"
+    "off": "已关闭仓储选区并清空选点。"
+    "point": "选点 %1$s（%2$s）"
+    "dimension": "仅支持主世界、下界和末地。"
+    "incomplete": "请先输入 /rbf selector 开启选区模式，再用左右键选好两个角。"
+    "unsupported": "服务器不支持选区上传，请在服务端安装支持此功能的 RBF 通用版。"
+    "unloaded": "选区包含未加载的区块。请靠近选区或分区上传。"
+    "tooLarge": "选区过大或容器过多。请缩小范围，分次上传。"
+    "empty": "选区内没有找到可用的仓储容器。"
+    "sent": "已提交 %s 个容器，等待服务器确认。"
+    "permission": "上传仓库选区需要 2 级或更高权限。"
+    "cooldown": "上传过于频繁，请在两秒后重试。"
+    "invalid": "选区数据无效，或容器已改变、未加载或不在当前维度。未保存。"
+    "saveFailed": "写入仓储配置失败，请检查服务端日志和仓储 JSON 文件。"
+    "saved": "仓储清单已生效，新增 %s 个容器。输入 /rbf selector 退出选区模式。"
   "config":
     "cate":
       "all": "全部"

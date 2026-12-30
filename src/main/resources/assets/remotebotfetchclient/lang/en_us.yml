@@ -1,4 +1,21 @@
 "remote-bot-fetch":
+  "selector":
+    "help": "Use /rbf selector to toggle selection mode. Left- and right-click opposite corners. The yellow box includes both corners. Run /rbf selector upload to add containers (requires permission level 2). Toggle off to clear the selection."
+    "on": "Selection enabled. Left-click the first corner, right-click the second, then run /rbf selector upload."
+    "off": "Selection disabled and cleared."
+    "point": "Corner %1$s (%2$s)"
+    "dimension": "Only the Overworld, Nether and End are supported."
+    "incomplete": "Run /rbf selector and select both corners with left and right click first."
+    "unsupported": "This server does not support uploads. Install the universal RBF mod with selector support on the server."
+    "unloaded": "Some chunks are unloaded. Move closer or upload in smaller sections."
+    "tooLarge": "The selection or container list is too large. Upload in smaller sections."
+    "empty": "No supported storage containers were found in the selection."
+    "sent": "Submitted %s containers. Waiting for server confirmation."
+    "permission": "Uploading storage selections requires permission level 2 or higher."
+    "cooldown": "Please wait two seconds between uploads."
+    "invalid": "Invalid selection or containers changed, unloaded or in a different dimension. Nothing was saved."
+    "saveFailed": "Could not update storage. Check the server log and storage JSON files."
+    "saved": "Storage updated with %s new containers. Use /rbf selector to exit selection mode."
   "config":
     "cate":
       "all": "All"

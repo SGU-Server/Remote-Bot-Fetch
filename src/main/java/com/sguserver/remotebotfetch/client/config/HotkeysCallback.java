@@ -16,10 +16,6 @@
  */
 package com.sguserver.remotebotfetch.client.config;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.client.player.LocalPlayer;
-
 import com.sguserver.remotebotfetch.client.feature.lms.ItemStorageDataManager;
 import com.sguserver.remotebotfetch.client.utils.MCUtils;
 
@@ -40,16 +36,6 @@ public class HotkeysCallback implements IHotkeyCallback {
     public boolean onKeyAction(KeyAction action, IKeybind key) {
         if (key == Configs.OPEN_CONFIG.getKeybind()) {
             MCUtils.setScreen(new ConfigUi());
-            return true;
-        }
-        if (key == Configs.LMS.LMS_TAKE_ITEM.getKeybind()) {
-            Configs.lockCreativeScreen = true;
-            LocalPlayer player = MCUtils.getLocalPlayer();
-            Minecraft mc = MCUtils.getMinecraft();
-            if (player != null) {
-                MCUtils.setScreen(new CreativeModeInventoryScreen(player, player.connection.enabledFeatures(),
-                    mc.options.operatorItemsTab().get()));
-            }
             return true;
         }
         if (key == Configs.LMS.CLEAN_PLAYER_INV_CHACHE.getKeybind()) {

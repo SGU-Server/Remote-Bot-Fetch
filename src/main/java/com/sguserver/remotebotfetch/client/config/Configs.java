@@ -39,6 +39,7 @@ import fi.dy.masa.malilib.config.options.ConfigInteger;
 import fi.dy.masa.malilib.config.options.ConfigOptionList;
 import fi.dy.masa.malilib.config.options.ConfigString;
 import fi.dy.masa.malilib.config.options.ConfigStringList;
+import fi.dy.masa.malilib.hotkeys.KeybindSettings;
 
 public class Configs implements IConfigHandler {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -50,8 +51,6 @@ public class Configs implements IConfigHandler {
     public static final ConfigHotkey OPEN_CONFIG = new ConfigHotkey("openGui", "R,B", "").apply(ALL);
 
     public static class LMS {
-        @Config(tab = Tab.ALL)
-        public static final ConfigHotkey LMS_TAKE_ITEM = new ConfigHotkey("openFakeFetchGui", "", "").apply(ALL);
         @Config(tab = Tab.ALL)
         public static final ConfigBoolean INVENTORY_FETCH_MENU =
             new ConfigBoolean("inventoryFetchMenu", true, "").apply(ALL);
@@ -76,6 +75,9 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.ALL)
         public static final ConfigBooleanHotkeyed MID_CLICK_TAKE_ITEM =
             new ConfigBooleanHotkeyed("middleClickLitematicBlockFetch", false, "", "").apply(ALL);
+        @Config(tab = Tab.ALL)
+        public static final ConfigHotkey CROSSHAIR_FETCH_MODIFIER =
+            new ConfigHotkey("crosshairFetchModifier", "LEFT_ALT", KeybindSettings.PRESS_ALLOWEXTRA, "").apply(ALL);
         @Config(tab = Tab.ALL)
         public static final ConfigBooleanHotkeyed AUTO_OPEN_FAKE_PLAYER_INV =
             new ConfigBooleanHotkeyed("autoOpenFakeInv", false, "", "").apply(ALL);
@@ -105,7 +107,6 @@ public class Configs implements IConfigHandler {
             new ConfigStringList("fakeInvCache-Whitelist", ImmutableList.of(), "").apply(ALL);
     }
 
-    public static boolean lockCreativeScreen = false;
     private static final String FILE_PATH = "./config/" + ClientMod.MOD_ID + ".json";
     private static final String LEGACY_FILE_PATH = "./config/asa.json";
     private static final String LEGACY_MOD_ID = "asa";

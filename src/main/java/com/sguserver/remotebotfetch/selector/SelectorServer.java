@@ -74,7 +74,7 @@ public final class SelectorServer implements ModInitializer {
             return;
         }
         for (BlockPos pos : positions) {
-            if (!level.isInWorldBounds(pos) || !level.hasChunkAt(pos)
+            if (!level.isInWorldBounds(pos) || !level.getChunkSource().hasChunk(pos.getX() >> 4, pos.getZ() >> 4)
                 || !StorageSelection.supports(level.getBlockState(pos).getBlock())
                 || !(level.getBlockEntity(pos) instanceof Container)) {
                 error(player, "invalid");

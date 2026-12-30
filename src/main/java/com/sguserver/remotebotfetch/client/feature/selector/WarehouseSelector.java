@@ -134,8 +134,14 @@ public final class WarehouseSelector {
         if (volume > MAX_VOLUME) {
             return message("tooLarge");
         }
-        if (!activeLevel.hasChunksAt(min, max)) {
-            return message("unloaded");
+        // ClientLevel.hasChunk always returns true, even for placeholder chunks outside the view distance.
+        var chunks = activeLevel.getChunkSource();
+        for (int x = min.getX() >> 4; x <= max.getX() >> 4; x++) {
+            for (int z = min.getZ() >> 4; z <= max.getZ() >> 4; z++) {
+                if (!chunks.hasChunk(x, z)) {
+                    return message("unloaded");
+                }
+            }
         }
 
         JsonObject root = StorageSelection.empty();

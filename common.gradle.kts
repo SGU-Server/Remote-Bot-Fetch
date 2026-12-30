@@ -36,7 +36,7 @@ repositories {
         }
     }
     maven {
-        url = uri("https://maven.parchmentmc.org")
+        url = uri("https://maven.neoforged.net/releases")
         content { includeGroup("org.parchmentmc.data") }
     }
     maven {
@@ -235,6 +235,7 @@ val modProperties =
         "modrinth" to modrinthUrl,
         "curseforge" to curseforgeUrl,
         "minecraft_dependency" to minecraftDependency,
+        "rendering_dependency" to if (mcVersion == 12110) ">=16.2.0" else "*",
         "remote_bot_fetch_server_version" to remoteBotFetchServerVersion,
     )
 

@@ -30,6 +30,7 @@
     "rbf.InventoryScreenMixin",
     "rbf.RecipeBookComponentAccessor",
     "rbf.RecipeBookComponentMixin",
-    "rbf.ScreenPreeditMixin"
+    "rbf.ScreenPreeditMixin",
+    "rbf.WorldMouseMixin"
   ]
 }

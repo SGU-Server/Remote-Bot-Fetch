@@ -13,6 +13,7 @@
         "botInventoryBlacklist": "Bot inventory blacklist"
         "fakeFetchSupport": "fakeFetchSupport"
         "middleClickLitematicBlockFetch": "middleClickLitematicBlockFetch"
+        "crosshairFetchModifier": "Crosshair fetch modifier"
         "autoOpenFakeInv": "autoOpenFakeInv"
         "autoOpenFakeInv-Mode": "autoOpenFakeInv-Mode"
         "autoKillFake": "autoKillFake"
@@ -26,6 +27,7 @@
         "debug": "debug"
       "comment":
         "openGui": "Keybind to open settings"
+        "crosshairFetchModifier": "With no enabled schematic, hold this key (default Left Alt) and middle-click to fetch one stack of the targeted item. Hold Shift too for 27 stacks. Clear the binding to disable."
         "inventoryFetchMenu": "Server stock is queried the first time you open the inventory after joining a world. Use the recipe book button to toggle the fetch panel on the left."
         "stashToBot": "Hold Jump (Space by default) or Alt and left-click an item in your inventory or hotbar to mark it. Click again to unmark, or drag to apply the same action to more slots. Closing the screen sends the items outlined in red to the selected fake player."
         "stashBotName": "Fake player used for stashing, it is spawned automatically when it is offline"

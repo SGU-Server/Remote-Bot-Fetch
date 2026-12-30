@@ -39,6 +39,7 @@ import fi.dy.masa.malilib.config.options.ConfigInteger;
 import fi.dy.masa.malilib.config.options.ConfigOptionList;
 import fi.dy.masa.malilib.config.options.ConfigString;
 import fi.dy.masa.malilib.config.options.ConfigStringList;
+import fi.dy.masa.malilib.hotkeys.KeybindSettings;
 
 public class Configs implements IConfigHandler {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -74,6 +75,9 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.ALL)
         public static final ConfigBooleanHotkeyed MID_CLICK_TAKE_ITEM =
             new ConfigBooleanHotkeyed("middleClickLitematicBlockFetch", false, "", "").apply(ALL);
+        @Config(tab = Tab.ALL)
+        public static final ConfigHotkey CROSSHAIR_FETCH_MODIFIER =
+            new ConfigHotkey("crosshairFetchModifier", "LEFT_ALT", KeybindSettings.PRESS_ALLOWEXTRA, "").apply(ALL);
         @Config(tab = Tab.ALL)
         public static final ConfigBooleanHotkeyed AUTO_OPEN_FAKE_PLAYER_INV =
             new ConfigBooleanHotkeyed("autoOpenFakeInv", false, "", "").apply(ALL);

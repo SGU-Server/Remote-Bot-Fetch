@@ -135,6 +135,9 @@ dependencies {
 
     autoImplementation(fabricApiDependency("fabric-lifecycle-events-v1"))
     autoImplementation(fabricApiDependency("fabric-message-api-v1"))
+    autoImplementation(fabricApiDependency("fabric-networking-api-v1"))
+    autoImplementation(fabricApiDependency("fabric-command-api-v2"))
+    autoImplementation(fabricApiDependency("fabric-rendering-v1"))
 
     includeDependency(
         autoImplementation(

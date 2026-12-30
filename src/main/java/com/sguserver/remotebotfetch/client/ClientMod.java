@@ -19,6 +19,7 @@ package com.sguserver.remotebotfetch.client;
 import java.util.function.Supplier;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -30,6 +31,7 @@ import com.sguserver.remotebotfetch.client.config.InputHandler;
 import com.sguserver.remotebotfetch.client.feature.lms.ItemStorageDataManager;
 import com.sguserver.remotebotfetch.client.feature.stash.StashMarker;
 import com.sguserver.remotebotfetch.client.gui.BotInventoryOpening;
+import com.sguserver.remotebotfetch.client.gui.FetchItemSearch;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -62,6 +64,7 @@ public class ClientMod implements ClientModInitializer {
         InputEventHandler.getInputManager().registerKeyboardInputHandler(InputHandler.INSTANCE);
         InitializationHandler.getInstance().registerInitializationHandler(InitHandler.INSTANCE);
         ItemStorageDataManager.init();
+        ClientLifecycleEvents.CLIENT_STARTED.register(FetchItemSearch::prepare);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             BotInventoryOpening.tick(client);
             ItemStorageDataManager.scanMatchedPlayersAndInteract(client);

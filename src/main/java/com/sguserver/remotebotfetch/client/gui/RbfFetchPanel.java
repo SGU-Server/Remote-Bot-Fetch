@@ -17,10 +17,7 @@
 package com.sguserver.remotebotfetch.client.gui;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
@@ -30,7 +27,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import com.sguserver.remotebotfetch.client.config.Configs;
@@ -96,7 +92,6 @@ public class RbfFetchPanel {
     private boolean open;
     private boolean dragging;
     private ItemStack heldStack = ItemStack.EMPTY;
-    private String query = "";
     private float scrollOffs;
     private int panelX;
     private int panelY;
@@ -112,7 +107,6 @@ public class RbfFetchPanel {
         this.searchBox.setMaxLength(50);
         this.searchBox.setTextColor(0xFFFFFFFF);
         this.searchBox.setResponder(value -> {
-            this.query = value;
             this.scrollOffs = 0.0F;
             this.rebuildItems();
         });
@@ -158,7 +152,7 @@ public class RbfFetchPanel {
         this.dragging = false;
         this.heldStack = ItemStack.EMPTY;
         this.scrollOffs = 0.0F;
-        this.query = "";
+        this.searchBox.setValue("");
 
         if (this.open) {
             this.items = List.of();
@@ -201,21 +195,13 @@ public class RbfFetchPanel {
             return;
         }
 
-        if (this.query.isBlank()) {
+        String query = this.searchBox.getValue();
+        if (query.isBlank()) {
             this.items = List.copyOf(this.selectedTab.getDisplayItems());
             return;
         }
 
-        String needle = this.query.toLowerCase(Locale.ROOT);
-        Map<Item, ItemStack> matches = new LinkedHashMap<>();
-        for (CreativeModeTab tab : this.tabs) {
-            for (ItemStack stack : tab.getDisplayItems()) {
-                if (stack.getHoverName().getString().toLowerCase(Locale.ROOT).contains(needle)) {
-                    matches.putIfAbsent(stack.getItem(), stack);
-                }
-            }
-        }
-        this.items = new ArrayList<>(matches.values());
+        this.items = FetchItemSearch.find(this.tabs, query);
     }
 
     private int rowCount() {
